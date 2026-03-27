@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation – Ahmad & Aisyah</title>
+  <meta name="description" content="Undangan Pernikahan Digital Ahmad & Aisyah – Pangkalan Bun, Kotawaringin Barat" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       LOADING SCREEN
+  ═══════════════════════════════════════════ -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-ornament"></div>
+      <p class="loading-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <div class="loading-bar-wrap"><div class="loading-bar" id="loading-bar"></div></div>
+      <p class="loading-text">Memuat Undangan…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       MUSIC PLAYER (floating)
+  ═══════════════════════════════════════════ -->
+  <button id="music-btn" class="music-btn" aria-label="Toggle Music" title="Play / Pause Musik">
+    <i class="fa-solid fa-music" id="music-icon"></i>
+  </button>
+  <audio id="bg-music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- ═══════════════════════════════════════════
+       COVER / AMPLOP
+  ═══════════════════════════════════════════ -->
+  <section id="cover" class="cover-section">
+    <!-- Particle canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Decorative SVG pattern top -->
+    <div class="cover-geo cover-geo--top"></div>
+    <div class="cover-geo cover-geo--bottom"></div>
+
+    <div class="cover-inner">
+      <p class="cover-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <div class="cover-divider"></div>
+      <p class="cover-label">The Wedding Of</p>
+      <h1 class="cover-names">Ahmad <span class="cover-amp">&amp;</span> Aisyah</h1>
+      <div class="cover-divider"></div>
+      <p class="cover-guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p class="cover-guest-name" id="guest-name">Tamu Undangan</p>
+      <button id="open-btn" class="btn-open">
+        <i class="fa-regular fa-envelope-open"></i>
+        &nbsp; Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN CONTENT (hidden until cover opened)
+  ═══════════════════════════════════════════ -->
+  <main id="main-content" class="main-content hidden">
+
+    <!-- ── 1. AYAT ISLAMI ───────────────────── -->
+    <section id="ayat" class="section ayat-section">
+      <div class="container" data-aos="fade-up">
+        <div class="ornament-line"></div>
+        <p class="ayat-arabic">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p>
+        <p class="ayat-latin">"Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari dirimu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya…"</p>
+        <p class="ayat-source">— QS. Ar-Rum: 21</p>
+        <div class="ornament-line"></div>
+      </div>
+    </section>
+
+    <!-- ── 2. MEMPELAI ─────────────────────── -->
+    <section id="mempelai" class="section mempelai-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Mempelai</span>
+          <h2 class="section-title">Dua Hati Satu Ikrar</h2>
+        </div>
+
+        <div class="mempelai-grid">
+          <!-- Pria -->
+          <div class="mempelai-card" data-aos="fade-right">
+            <div class="mempelai-photo-wrap">
+              <img src="https://ui-avatars.com/api/?name=Ahmad&background=b5c4a1&color=fff&size=300&font-size=0.4&bold=true" alt="Foto Mempelai Pria" class="mempelai-photo" id="foto-pria" />
+              <div class="mempelai-photo-ring"></div>
+            </div>
+            <div class="mempelai-info">
+              <h3 class="mempelai-name">Ahmad Fauzan, S.Pd.</h3>
+              <p class="mempelai-parent">Putra pertama dari<br /><strong>Bapak H. Sulaiman</strong><br />&amp; <strong>Ibu Hj. Rahmawati</strong></p>
+            </div>
+          </div>
+
+          <!-- Heart -->
+          <div class="mempelai-heart" data-aos="zoom-in" data-aos-delay="200">
+            <div class="heart-icon"><i class="fa-solid fa-heart"></i></div>
+            <p class="heart-doa">بارك الله لكما</p>
+          </div>
+
+          <!-- Wanita -->
+          <div class="mempelai-card" data-aos="fade-left">
+            <div class="mempelai-photo-wrap">
+              <img src="https://ui-avatars.com/api/?name=Aisyah&background=c9a96e&color=fff&size=300&font-size=0.4&bold=true" alt="Foto Mempelai Wanita" class="mempelai-photo" id="foto-wanita" />
+              <div class="mempelai-photo-ring"></div>
+            </div>
+            <div class="mempelai-info">
+              <h3 class="mempelai-name">Aisyah Nur Azizah, S.E.</h3>
+              <p class="mempelai-parent">Putri pertama dari<br /><strong>Bapak H. Abdullah</strong><br />&amp; <strong>Ibu Hj. Fatimah</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 3. DOA ISLAMI ─────────────────────── -->
+    <section class="doa-section">
+      <div class="container" data-aos="fade-up">
+        <p class="doa-arabic">بارك الله لكما وبارك عليكما وجمع بينكما في خير</p>
+        <p class="doa-trans">"Semoga Allah memberkahi kalian berdua, dan semoga Dia mempersatukan kalian dalam kebaikan."</p>
+      </div>
+    </section>
+
+    <!-- ── 4. INFORMASI ACARA ───────────────── -->
+    <section id="acara" class="section acara-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Acara</span>
+          <h2 class="section-title">Rangkaian Acara</h2>
+        </div>
+
+        <div class="acara-grid">
+          <!-- Akad -->
+          <div class="acara-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="acara-icon"><i class="fa-solid fa-mosque"></i></div>
+            <h3 class="acara-type">Akad Nikah</h3>
+            <div class="acara-detail">
+              <p><i class="fa-regular fa-calendar"></i> Sabtu, 12 Juli 2025</p>
+              <p><i class="fa-regular fa-clock"></i> 08.00 – 10.00 WITA</p>
+              <p><i class="fa-solid fa-location-dot"></i> Masjid Agung Al-Irsyad<br />Jl. Antang No. 1, Pangkalan Bun</p>
+            </div>
+          </div>
+
+          <!-- Resepsi -->
+          <div class="acara-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="acara-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+            <h3 class="acara-type">Resepsi Pernikahan</h3>
+            <div class="acara-detail">
+              <p><i class="fa-regular fa-calendar"></i> Sabtu, 12 Juli 2025</p>
+              <p><i class="fa-regular fa-clock"></i> 11.00 – 14.00 WITA</p>
+              <p><i class="fa-solid fa-location-dot"></i> Gedung Serbaguna Bumi Makmur<br />Jl. Kasultanan No. 45, Pangkalan Bun<br />Kotawaringin Barat, Kalimantan Tengah</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 5. COUNTDOWN ────────────────────── -->
+    <section id="countdown" class="section countdown-section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-header">
+          <span class="section-tag light">Menuju Hari Bahagia</span>
+          <h2 class="section-title light">Hitung Mundur</h2>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-box"><span id="cd-days">00</span><label>Hari</label></div>
+          <div class="countdown-box"><span id="cd-hours">00</span><label>Jam</label></div>
+          <div class="countdown-box"><span id="cd-minutes">00</span><label>Menit</label></div>
+          <div class="countdown-box"><span id="cd-seconds">00</span><label>Detik</label></div>
+        </div>
+        <p class="countdown-date">Sabtu, 12 Juli 2025</p>
+      </div>
+    </section>
+
+    <!-- ── 6. LOVE STORY ───────────────────── -->
+    <section id="story" class="section story-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Our Journey</span>
+          <h2 class="section-title">Kisah Cinta Kami</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-dot"><i class="fa-solid fa-star-and-crescent"></i></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Maret 2023</span>
+              <h4>Ta'aruf</h4>
+              <p>Awal perkenalan melalui perantara keluarga yang penuh keberkahan, mengawali perjalanan indah dengan cara yang halal dan terhormat.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item right" data-aos="fade-left">
+            <div class="timeline-dot"><i class="fa-solid fa-ring"></i></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Oktober 2024</span>
+              <h4>Khitbah (Lamaran)</h4>
+              <p>Dengan penuh rasa syukur dan bismillah, keluarga mempelai pria menyampaikan lamaran kepada keluarga mempelai wanita di Pangkalan Bun.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item" data-aos="fade-right">
+            <div class="timeline-dot"><i class="fa-solid fa-heart"></i></div>
+            <div class="timeline-card">
+              <span class="timeline-date">Juli 2025</span>
+              <h4>Menikah 🤍</h4>
+              <p>Hari yang paling dinantikan. Dengan ijab kabul yang penuh kekhidmatan, dipersatukan dalam ikatan suci pernikahan. Alhamdulillah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 7. GALERI FOTO ──────────────────── -->
+    <section id="galeri" class="section galeri-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Gallery</span>
+          <h2 class="section-title">Galeri Foto</h2>
+        </div>
+
+        <div class="galeri-grid" id="galeri-grid">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+      <button class="lightbox-close" id="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+      <img id="lightbox-img" src="" alt="Preview Foto" />
+    </div>
+
+    <!-- ── 8. GOOGLE MAPS ──────────────────── -->
+    <section id="maps" class="section maps-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Lokasi</span>
+          <h2 class="section-title">Lokasi Acara</h2>
+        </div>
+        <div class="maps-wrap" data-aos="zoom-in">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127783.13843267428!2d111.5705!3d-2.6833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2df5aae2a7d8b7a7%3A0x5c84b6dc87f6f9f!2sPangkalan%20Bun%2C%20Kotawaringin%20Barat!5e0!3m2!1sid!2sid!4v1700000000000"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Lokasi Acara Pernikahan">
+          </iframe>
+        </div>
+        <div class="maps-btn-wrap" data-aos="fade-up">
+          <a href="https://maps.google.com/?q=Pangkalan+Bun,+Kotawaringin+Barat" target="_blank" class="btn-maps">
+            <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 9. RSVP & UCAPAN ───────────────── -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <span class="section-tag">Doa &amp; Ucapan</span>
+          <h2 class="section-title">Sampaikan Doamu</h2>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-form" data-aos="fade-up" autocomplete="off">
+          <div class="form-group">
+            <label for="rsvp-name"><i class="fa-regular fa-user"></i> Nama Lengkap</label>
+            <input type="text" id="rsvp-name" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label for="rsvp-attend"><i class="fa-solid fa-circle-check"></i> Konfirmasi Kehadiran</label>
+            <select id="rsvp-attend">
+              <option value="hadir">Insya Allah Hadir 🤍</option>
+              <option value="tidak">Mohon Maaf, Belum Bisa Hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rsvp-msg"><i class="fa-regular fa-comment-dots"></i> Doa &amp; Pesan</label>
+            <textarea id="rsvp-msg" rows="4" placeholder="Tulis doa dan ucapan terbaik…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fa-solid fa-paper-plane"></i> Kirim Ucapan
+          </button>
+        </form>
+
+        <!-- Daftar Ucapan -->
+        <div class="ucapan-list" id="ucapan-list" data-aos="fade-up">
+          <!-- Inserted by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 10. FOOTER ─────────────────────── -->
+    <footer id="footer" class="footer-section">
+      <div class="footer-geo"></div>
+      <div class="container footer-inner">
+        <p class="footer-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <h2 class="footer-names">Ahmad <span>&amp;</span> Aisyah</h2>
+        <p class="footer-msg">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan mendoakan pernikahan kami.</p>
+        <div class="footer-divider"></div>
+        <p class="footer-closing">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        <p class="footer-copy">&copy; 2025 Ahmad &amp; Aisyah Wedding · Pangkalan Bun, Kotawaringin Barat</p>
+      </div>
+    </footer>
+
+  </main><!-- /main-content -->
+
+  <!-- AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <!-- Main JS -->
+  <script src="script.js"></script>
+</body>
+</html>
